@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sheet D2 Counter</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: transparent;
+    }
+    .card {
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="value">Loading...</div>
+
+<script>
+const sheetId = "18Sq-PsPqBQUDjZvGt4FeRqQU0VwHpP_cLe5jryMKeg4";
+const gid = "397031275";
+
+const url =
+  `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?` +
+  `tqx=out:json&tq=select%20D%20where%20row%3D2&gid=${gid}`;
+
+fetch(url)
+  .then(res => res.text())
+  .then(text => {
+    const json = JSON.parse(text.substring(47, text.length - 2));
+    const value = json.table.rows[0].c[0].v;
+    document.getElementById("value").innerText = value;
+  })
+  .catch(() => {
+    document.getElementById("value").innerText = "Error";
+  });
+</script>
+
+</body>
+</html>
